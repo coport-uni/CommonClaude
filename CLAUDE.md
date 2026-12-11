@@ -20,6 +20,39 @@ This project runs inside a **Docker container** with [Claude Code](https://claud
 
 Project-level `CLAUDE.md` files take precedence over this global ruleset. Specific rules beat general ones. When a conflict arises, the more-specific context wins.
 
+### 1.1 No File Deletion
+
+This rule overrides every other rule in this file, and a project-level
+`CLAUDE.md` may tighten it but never relax it. A deletion run on a
+directory picked by a glob, without checking it first, once wiped out a
+whole research folder.
+
+1. **Never delete** files or directories. Do not run `rm`, `rmdir`,
+   `unlink`, `del`, `rd`, `Remove-Item`, `git clean`, `shutil.rmtree`,
+   `os.remove`, `os.unlink`, `os.rmdir` or `Path.unlink`, and do not
+   put them in any script you write or run, including scratch and
+   temporary paths.
+2. **Do not ask for permission to delete** on your own initiative. Ask
+   only when the user has explicitly told you to delete something, and
+   scope the request to the narrowest directory that holds the target.
+3. **Move, do not delete.** When something needs clearing away, move it
+   into a `_to_delete/` directory inside the same project and report
+   what was moved. The user does the actual deletion.
+4. **Name every target by its full path**, one at a time. Never select
+   targets with a glob or pattern.
+5. **List first, act second.** Never list candidates and act on that
+   list in the same script. Print the list, get approval, then act in a
+   separate run.
+6. **Overwrites and moves need approval too.** Show the full target
+   paths first. Use `mv -n` and check the result afterwards.
+7. **Scripts run through MCP servers** (CAD, EDA and similar tools)
+   follow the same rules and never contain file-deletion code.
+
+Removing a tracked file from the repository as part of an approved
+change (for example `git rm` of a renamed module) is an edit to history,
+not a filesystem deletion, but it still needs the user's explicit
+approval of the full path.
+
 ---
 
 ## 2. MIT Code Convention
@@ -98,6 +131,33 @@ def send_action(joint_pos: list[float]) -> dict:
         ValueError: If ``joint_pos`` is not exactly six values.
     """
 ```
+
+### Project README
+
+The goal of the root `README.md` is that a visitor who lands on the
+repository understands **what it is and how to use it within one
+minute**. Write it for that visitor, not for yourself.
+
+1. **Quick Start right after cloning.** Put a copy-paste command block
+   near the top that goes from `git clone` to a first working run:
+   clone (with `--recurse-submodules` if the repository has
+   submodules), install dependencies, and the one command that runs or
+   demonstrates the project. Each command must work as written, in
+   order, on a fresh clone. Name any hardware or account it needs right
+   above the block.
+2. **Show it working.** Include at least one photo, screenshot, GIF or
+   video near the top that shows the project doing its job: the device
+   moving, the UI responding, the output it produces. Store media under
+   `docs/` (or link to a hosted video) and reference it with a relative
+   path. A README with no visual of the result is incomplete.
+3. **Write for people outside the field.** Assume the reader does not
+   work in this repository's domain. Explain each technical term or
+   acronym in plain words where it first appears, say what problem the
+   project solves before how it solves it, and prefer short sentences
+   over jargon.
+
+Recommended order: one-sentence summary, demo media, Quick Start,
+how it works in plain terms, repository layout, further details.
 
 ---
 
