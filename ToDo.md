@@ -120,3 +120,23 @@ with forward-slash globs, so the guards never fire on Windows.
       payload (block and pass cases); output in the PR Testing section
 - [ ] Register GitHub issue, commit, push, open PR
 - [x] `LearnedPatterns.md` §5 entry for Windows hook paths (E4)
+
+---
+
+## 2026-12-11 — No file deletion; one-minute README goal
+
+**Issue**: #33 · **Branch**: `docs/no-file-deletion`
+
+Requested by the operator: forbid file-deletion commands in every
+project (a glob-selected `rmtree` once destroyed a research folder),
+and make every root README explain what the repository is and how to
+use it within one minute.
+
+### Work items
+- [x] Register GitHub issue (#33)
+- [x] `git checkout -b docs/no-file-deletion origin/main` (HEAD = 4390147)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] `CLAUDE.md` §1.1: No File Deletion
+- [x] `CLAUDE.md` §2: Project README (Quick Start commands, demo media,
+      plain language for readers outside the field)
+- [x] Commit, push, open PR, merge (merge approved by the operator in chat)
