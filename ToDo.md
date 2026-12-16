@@ -189,3 +189,27 @@ the operator confirmed in chat that it belongs to H005.
 - [x] H005 note: state that the three values are operator-entered
 - [x] Verify the workbook by reading it back
 - [x] Commit, push, open PR, merge (requested by the operator in chat)
+
+---
+
+## 2026-12-16 — Teardrop hole rules for FDM parts
+
+**Issue**: #41 · **Branch**: `docs/teardrop-rules`
+
+After assembling the D435i camera mount the operator asked why the
+bracket holes were teardrop shaped while the upper plate holes stayed
+round. The reasoning lived only in chat. Record it so teardrops are
+applied by default in future CAD work.
+
+### Work items
+- [x] Register GitHub issue (#41)
+- [x] `git checkout -b docs/teardrop-rules origin/main` (HEAD = 3797bfd)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] `ClaudeFusion.md` §3.7: teardrop rules (when, geometry, apex
+      direction, wall and bearing-face checks, shapes left to supports,
+      what to show in plan and result)
+- [x] §3.7 worked example from the D435i mount; §3.4 cross-reference
+- [x] Verify every apex height in the example by recomputing it
+- [x] Commit, push, open PR #42
+- [x] Merge (approved by the operator in chat, with the proposed 2 mm
+      apex wall rule kept as written)
