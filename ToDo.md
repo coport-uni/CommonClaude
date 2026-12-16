@@ -168,3 +168,24 @@ project must start from the owned hardware.
       plan rules, §1.4 Fusion cloud backup)
 - [x] Verify the workbook contents and the document references
 - [x] Commit, push, open PR #36, merge (merge approved by the operator in chat)
+
+---
+
+## 2026-12-16 — H005 SEMS bolt dimensions in the hardware inventory
+
+**Issue**: #37 · **Branch**: `docs/hardware-h005-dimensions`
+
+The operator edited `ClaudeHardware.xlsx` to add the size of the HITC
+SEMS bolt M6x15 (H005), which the product page does not state. The
+uploaded file left "hex key 4" in the tool cell of H004 (spring nut);
+the operator confirmed in chat that it belongs to H005.
+
+### Work items
+- [x] Register GitHub issue (#37)
+- [x] `git checkout -b docs/hardware-h005-dimensions origin/main` (HEAD = 1456cea)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] H005: head/outer diameter 13, head height 9.1, tool hex key 4
+      (operator-entered values); H004 tool cell back to none
+- [x] H005 note: state that the three values are operator-entered
+- [x] Verify the workbook by reading it back
+- [x] Commit, push, open PR, merge (requested by the operator in chat)
