@@ -140,3 +140,31 @@ use it within one minute.
 - [x] `CLAUDE.md` §2: Project README (Quick Start commands, demo media,
       plain language for readers outside the field)
 - [x] Commit, push, open PR, merge (merge approved by the operator in chat)
+
+---
+
+## 2026-12-16 — CAD hardware inventory and print-first fastening
+
+**Issue**: #35 · **Branch**: `docs/cad-hardware-inventory`
+
+Requested by the operator after the D435i camera mount CAD task: the
+design needed fasteners the plan never listed (M4 nuts), and nothing
+recorded which hardware the operator owns. Future CAD work in any
+project must start from the owned hardware.
+
+### Work items
+- [x] Register GitHub issue (#35)
+- [x] `git checkout -b docs/cad-hardware-inventory origin/main` (HEAD = 2c26eb9)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] Add `ClaudeHardware.xlsx`: owned-hardware inventory (type, name,
+      spec, link mandatory); 5 items entered, no per-project quantities
+- [x] `ClaudeFusion.md` §1.1: read the inventory first, design with
+      owned hardware, ask the operator when a required part is missing
+- [x] `ClaudeFusion.md` §1.2: hardware usage plan in the confirmed plan
+- [x] `ClaudeFusion.md` §1.5: print quantity and hardware usage tables
+      in every result that delivers print files
+- [x] `ClaudeFusion.md` §3.6: print-first fastening
+- [x] Sync `ClaudeFusion.md` with the Claude project copy (§1.2 visual
+      plan rules, §1.4 Fusion cloud backup)
+- [x] Verify the workbook contents and the document references
+- [x] Commit, push, open PR #36, merge (merge approved by the operator in chat)
