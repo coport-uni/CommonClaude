@@ -211,4 +211,4 @@ executables, and `docs/` sorted by subject.
 - [x] Verify: run §6 steps 1 to 5 and 7 and §7 checks 1 to 6 and 11 in
       an empty repository; checks 7 to 10 need a live Claude Code
       session and are marked NOT VERIFIED in the manual
-- [ ] Commit, push, open PR (merge left to the operator)
+- [x] Commit, push, open PR #40 (merge left to the operator)
