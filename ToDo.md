@@ -189,3 +189,26 @@ the operator confirmed in chat that it belongs to H005.
 - [x] H005 note: state that the three values are operator-entered
 - [x] Verify the workbook by reading it back
 - [x] Commit, push, open PR, merge (requested by the operator in chat)
+
+---
+
+## 2026-12-16 — Repository setup manual
+
+**Issue**: #39 · **Branch**: `docs/repo-setup-manual`
+
+The operator asked in chat for the repository setup manual, drafted in
+Korean as a Claude doc, to be rewritten in English and uploaded to this
+repository. It covers CommonClaude as an always-latest submodule under
+`external/`, other repositories as pinned submodules, `utils/` for
+executables, and `docs/` sorted by subject.
+
+### Work items
+- [x] Register GitHub issue (#39)
+- [x] `git checkout -b docs/repo-setup-manual origin/main` (HEAD = 3797bfd)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] Write `RepoSetup.md` in English
+- [x] Link it from the References section of `README.md`
+- [x] Verify: run §6 steps 1 to 5 and 7 and §7 checks 1 to 6 and 11 in
+      an empty repository; checks 7 to 10 need a live Claude Code
+      session and are marked NOT VERIFIED in the manual
+- [ ] Commit, push, open PR (merge left to the operator)
