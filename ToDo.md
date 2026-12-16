@@ -167,4 +167,4 @@ project must start from the owned hardware.
 - [x] Sync `ClaudeFusion.md` with the Claude project copy (§1.2 visual
       plan rules, §1.4 Fusion cloud backup)
 - [x] Verify the workbook contents and the document references
-- [ ] Commit, push, open PR, merge (merge approved by the operator in chat)
+- [x] Commit, push, open PR #36, merge (merge approved by the operator in chat)
