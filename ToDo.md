@@ -210,5 +210,6 @@ applied by default in future CAD work.
       what to show in plan and result)
 - [x] §3.7 worked example from the D435i mount; §3.4 cross-reference
 - [x] Verify every apex height in the example by recomputing it
-- [ ] Commit, push, open PR
-- [ ] Merge (waits for the operator's approval)
+- [x] Commit, push, open PR #42
+- [x] Merge (approved by the operator in chat, with the proposed 2 mm
+      apex wall rule kept as written)
