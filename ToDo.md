@@ -192,24 +192,23 @@ the operator confirmed in chat that it belongs to H005.
 
 ---
 
-## 2026-12-16 — Teardrop hole rules for FDM parts
+## 2026-12-16 — Repository setup manual
 
-**Issue**: #41 · **Branch**: `docs/teardrop-rules`
+**Issue**: #39 · **Branch**: `docs/repo-setup-manual`
 
-After assembling the D435i camera mount the operator asked why the
-bracket holes were teardrop shaped while the upper plate holes stayed
-round. The reasoning lived only in chat. Record it so teardrops are
-applied by default in future CAD work.
+The operator asked in chat for the repository setup manual, drafted in
+Korean as a Claude doc, to be rewritten in English and uploaded to this
+repository. It covers CommonClaude as an always-latest submodule under
+`external/`, other repositories as pinned submodules, `utils/` for
+executables, and `docs/` sorted by subject.
 
 ### Work items
-- [x] Register GitHub issue (#41)
-- [x] `git checkout -b docs/teardrop-rules origin/main` (HEAD = 3797bfd)
+- [x] Register GitHub issue (#39)
+- [x] `git checkout -b docs/repo-setup-manual origin/main` (HEAD = 3797bfd)
 - [x] Record this ToDo entry in `ToDo.md`
-- [x] `ClaudeFusion.md` §3.7: teardrop rules (when, geometry, apex
-      direction, wall and bearing-face checks, shapes left to supports,
-      what to show in plan and result)
-- [x] §3.7 worked example from the D435i mount; §3.4 cross-reference
-- [x] Verify every apex height in the example by recomputing it
-- [x] Commit, push, open PR #42
-- [x] Merge (approved by the operator in chat, with the proposed 2 mm
-      apex wall rule kept as written)
+- [x] Write `RepoSetup.md` in English
+- [x] Link it from the References section of `README.md`
+- [x] Verify: run §6 steps 1 to 5 and 7 and §7 checks 1 to 6 and 11 in
+      an empty repository; checks 7 to 10 need a live Claude Code
+      session and are marked NOT VERIFIED in the manual
+- [x] Commit, push, open PR #40 (merge left to the operator)

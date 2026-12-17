@@ -155,6 +155,7 @@ Rules for writing research expense reports under `서류 작업/`:
 
 - Full rules: [`CommonClaude.md`](CommonClaude.md)
 - Cowork rules: [`CLAUDECowork.md`](CLAUDECowork.md)
+- Repository setup: [`RepoSetup.md`](RepoSetup.md)
 - Debug file index: [`claude_test/README.md`](claude_test/README.md)
 - [ClaudeCode for vscode](https://code.claude.com/docs/en/vs-code#extension-settings)
 - [클로드 코드를 활용한 바이브 코딩 완벽입문](https://product.kyobobook.co.kr/detail/S000219349783)
