@@ -212,3 +212,23 @@ executables, and `docs/` sorted by subject.
       an empty repository; checks 7 to 10 need a live Claude Code
       session and are marked NOT VERIFIED in the manual
 - [x] Commit, push, open PR #40 (merge left to the operator)
+
+---
+
+## 2026-12-17 — Windows toolchain patterns from the kakaotalk-ax fork
+
+**Issue**: #43 · **Branch**: `docs/windows-toolchain-patterns`
+
+The operator asked in chat to record three traps met while setting up
+the `coport-uni/kakaotalk-ax` fork, a Rust project on a Windows 11
+host, with these rules: the Git Bash `link` that hides the MSVC linker,
+case-insensitive PowerShell variables, and the exit status of
+`rustfmt --check` on standard input.
+
+### Work items
+- [x] Register GitHub issue (#43)
+- [x] `git checkout -b docs/windows-toolchain-patterns origin/main` (HEAD = b5731d5)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] Add Q3 and Q4 to §3 and E5 to §5 of `LearnedPatterns.md`, update its header
+- [x] Verify: reproduce each claim on the Windows 11 host
+- [x] Commit, push, open PR #44 (merge left to the operator)

@@ -2,8 +2,8 @@
 
 > Patterns extracted from `ToDo.md` Completed items. Consult the relevant sections before drafting new ToDo entries. Append new patterns after each task completes (see CLAUDE.md §9 Learned Patterns Reference).
 >
-> Last updated: 2026-09-28
-> Total patterns: 16
+> Last updated: 2026-12-17
+> Total patterns: 19
 >
 > Provenance format: `(from ToDo#N)` where N is the 1-based index of the top-level `##` section in `ToDo.md` at the time of extraction.
 
@@ -68,6 +68,20 @@
 - **Fix**: Describe credential patterns with wildcards or obfuscated variants (for example `sk-*`, `ghp_*`) in Bash payloads. Keep literal test strings confined to file content written via Write or Edit.
 - **Rule**: Never embed literal credential prefixes in Bash command strings; such strings are safe only in files written via Write/Edit. (from ToDo#6)
 
+### Q3. PowerShell variable names ignore case
+
+- **Problem**: A PowerShell helper that ran `kax.exe` through `$K` started failing with "The term '0' is not recognized" after a polling loop was added.
+- **Cause**: PowerShell variable names are case-insensitive, so the loop variable `$k` was the same variable as `$K` and replaced the executable path with the loop counter.
+- **Fix**: Renamed the path variable to `$KAX` so no other variable in the script shares its letters.
+- **Rule**: Never give two PowerShell variables in one scope names that differ only in case; name loop counters after what they count. (from ToDo#8)
+
+### Q4. `rustfmt --check` exits 0 on standard input
+
+- **Problem**: A hook that piped `git show HEAD:<file>` into `rustfmt --check` treated every committed file as already formatted.
+- **Cause**: With input from standard input, `rustfmt --check` prints the diff but exits 0; only a file argument makes a difference exit 1 (rustfmt 1.8.0).
+- **Fix**: Format the standard input with `rustfmt --emit stdout` and compare the output with the input string.
+- **Rule**: Never trust the exit status of `rustfmt --check` on standard input; pass a file path, or compare the `--emit stdout` output with the input. (from ToDo#8)
+
 ---
 
 ## §4. Workflow Lessons
@@ -122,6 +136,13 @@
 - **Cause**: Claude Code sends `tool_input.file_path` as `C:\...\tests\x.py`; the hooks test `*/tests/*` with forward-slash globs.
 - **Fix**: Normalise `file_path="${file_path//\\//}"` right after the `jq` extraction in every hook that inspects a path.
 - **Rule**: Always normalise path separators before matching paths in hooks, and verify hooks with the real tool on each host rather than with a hand-written payload only. (from ToDo#7)
+
+### E5. A missing MSVC linker shows up as a GNU `link` error in Git Bash
+
+- **Problem**: `cargo test` failed at every link step on Windows with `link: extra operand ...` and a hint to install the C++ build tools.
+- **Cause**: Visual Studio Build Tools were not installed, so `rustc` could not locate the MSVC linker and fell back to running `link.exe` from `PATH`. In Git Bash that is `/usr/bin/link`, the GNU coreutils hard-link command, which rejects the linker arguments.
+- **Fix**: Installed Visual Studio 2022 Build Tools with the C++ workload (`Microsoft.VisualStudio.Workload.VCTools`). After that, `cargo` built from both PowerShell and Git Bash.
+- **Rule**: Always read `link: extra operand` from `cargo` on Windows as "MSVC Build Tools missing", and check with `vswhere -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64`; never with `where.exe link`, which finds nothing even when the tools are installed, because `rustc` locates the linker itself. (from ToDo#8)
 
 ---
 
