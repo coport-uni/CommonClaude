@@ -231,4 +231,4 @@ case-insensitive PowerShell variables, and the exit status of
 - [x] Record this ToDo entry in `ToDo.md`
 - [x] Add Q3 and Q4 to §3 and E5 to §5 of `LearnedPatterns.md`, update its header
 - [x] Verify: reproduce each claim on the Windows 11 host
-- [ ] Commit, push, open PR (merge left to the operator)
+- [x] Commit, push, open PR #44 (merge left to the operator)
