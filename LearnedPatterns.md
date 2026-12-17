@@ -137,12 +137,12 @@
 - **Fix**: Normalise `file_path="${file_path//\\//}"` right after the `jq` extraction in every hook that inspects a path.
 - **Rule**: Always normalise path separators before matching paths in hooks, and verify hooks with the real tool on each host rather than with a hand-written payload only. (from ToDo#7)
 
-### E5. Git Bash hides the MSVC `link.exe` from `cargo`
+### E5. A missing MSVC linker shows up as a GNU `link` error in Git Bash
 
 - **Problem**: `cargo test` failed at every link step on Windows with `link: extra operand ...` and a hint to install the C++ build tools.
-- **Cause**: Git Bash puts `/usr/bin` on `PATH`, and its `/usr/bin/link` is the GNU coreutils hard-link command, so the Rust MSVC target runs it instead of the Visual Studio linker. On that host the Build Tools were also missing.
-- **Fix**: Run `cargo` from PowerShell or a Developer Command Prompt, with Visual Studio 2022 Build Tools and the C++ workload installed.
-- **Rule**: Always run `cargo` for the `*-pc-windows-msvc` target outside Git Bash, and check that `where.exe link` (not `where`, a PowerShell alias of `Where-Object`) lists the Visual Studio linker first before blaming the code. (from ToDo#8)
+- **Cause**: Visual Studio Build Tools were not installed, so `rustc` could not locate the MSVC linker and fell back to running `link.exe` from `PATH`. In Git Bash that is `/usr/bin/link`, the GNU coreutils hard-link command, which rejects the linker arguments.
+- **Fix**: Installed Visual Studio 2022 Build Tools with the C++ workload (`Microsoft.VisualStudio.Workload.VCTools`). After that, `cargo` built from both PowerShell and Git Bash.
+- **Rule**: Always read `link: extra operand` from `cargo` on Windows as "MSVC Build Tools missing", and check with `vswhere -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64`; never with `where.exe link`, which finds nothing even when the tools are installed, because `rustc` locates the linker itself. (from ToDo#8)
 
 ---
 
