@@ -232,3 +232,28 @@ case-insensitive PowerShell variables, and the exit status of
 - [x] Add Q3 and Q4 to §3 and E5 to §5 of `LearnedPatterns.md`, update its header
 - [x] Verify: reproduce each claim on the Windows 11 host
 - [x] Commit, push, open PR #44 (merge left to the operator)
+
+---
+
+## 2026-12-23 — Print orientation checks; sync ClaudeFusion.md
+
+**Issue**: #45 · **Branch**: `docs/fusion-orientation-sync`
+
+Printing the D435i mount bracket (P1) showed that the design followed
+the spec's print orientation without question: it needs supports under
+three ribs, and its teardrops only work in that orientation. The
+operator printed it base-down and the teardrops pointed sideways. The
+operator asked to record the missed check and to bring this repository
+in line with the Claude project copy of `ClaudeFusion.md`.
+
+### Work items
+- [x] Register GitHub issue (#45)
+- [x] `git checkout -b docs/fusion-orientation-sync origin/main` (HEAD = b229afc)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] §3.1: orientation rules and the D435i P1 case
+- [x] §3.7: P1 teardrop orientation note and planned revision
+- [x] Sync §1.0, §1.3, §3.6, §3.8, §3.9 from the project copy (the
+      operator approved publishing §1.0, which names the workstation
+      and its local save path, to this public repository)
+- [x] Verify structure and the figures added in §3.1
+- [x] Commit, push, open PR, merge (requested by the operator in chat)
