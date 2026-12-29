@@ -257,3 +257,25 @@ in line with the Claude project copy of `ClaudeFusion.md`.
       and its local save path, to this public repository)
 - [x] Verify structure and the figures added in §3.1
 - [x] Commit, push, open PR, merge (requested by the operator in chat)
+
+---
+
+## 2026-12-29 — Warping countermeasure rules in ClaudeFusion.md
+
+**Issue**: #47 · **Branch**: `docs/fusion-warping-rules`
+
+While planning a 200 x 200 mm ABS-GF mounting plate for the FR5 on
+3030 profiles, the operator asked what evidence the proposed warping
+countermeasures had. Two of them had a checkable source: shortening
+the longest in-plane dimension, and corner discs (mouse ears). The
+operator asked in chat to record those two in `ClaudeFusion.md`, to
+open a PR and merge it, and to model the discs in CAD.
+
+### Work items
+- [x] Register GitHub issue (#47)
+- [x] `git checkout -b docs/fusion-warping-rules origin/main` (HEAD = 90ff915)
+- [x] Record this ToDo entry in `ToDo.md`
+- [x] §3.10: two rules, their sources, the measures left out, and the
+      FR5 plate as a planned (not yet printed) case
+- [x] Verify each claim against its source
+- [x] Commit, push, open PR, merge (requested by the operator in chat)
